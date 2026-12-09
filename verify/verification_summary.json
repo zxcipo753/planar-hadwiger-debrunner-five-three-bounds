@@ -1,0 +1,380 @@
+{
+  "core_lrat": {
+    "bipartite": {
+      "premises": 87924,
+      "rup_additions": 623,
+      "variables": 865
+    },
+    "pairwise": {
+      "premises": 69981,
+      "rup_additions": 2522,
+      "variables": 901
+    },
+    "uniform_groups": {
+      "premises": 1331,
+      "rup_additions": 11121,
+      "variables": 280
+    }
+  },
+  "crossings": {
+    "bridges16": {
+      "avoiding_costs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "avoiding_sizes": [
+        9,
+        4,
+        6,
+        5
+      ],
+      "facets": 32,
+      "failed_quintets": 0,
+      "marked_union": 12,
+      "minimum_covers": 289,
+      "pairs": 118,
+      "piercing_number": 4,
+      "quintets": 4368,
+      "triples": 237
+    },
+    "quartets12": {
+      "avoiding_costs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "avoiding_sizes": [
+        8,
+        4,
+        4,
+        4
+      ],
+      "facets": 27,
+      "failed_quintets": 0,
+      "marked_union": 12,
+      "minimum_covers": 1,
+      "pairs": 66,
+      "piercing_number": 3,
+      "quintets": 792,
+      "triples": 72
+    },
+    "quartets13": {
+      "avoiding_costs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "avoiding_sizes": [
+        9,
+        4,
+        4,
+        5
+      ],
+      "facets": 27,
+      "failed_quintets": 0,
+      "marked_union": 13,
+      "minimum_covers": 1,
+      "pairs": 78,
+      "piercing_number": 3,
+      "quintets": 1287,
+      "triples": 101
+    },
+    "quartets14": {
+      "avoiding_costs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "avoiding_sizes": [
+        10,
+        4,
+        4,
+        6
+      ],
+      "facets": 27,
+      "failed_quintets": 0,
+      "marked_union": 14,
+      "minimum_covers": 1,
+      "pairs": 91,
+      "piercing_number": 3,
+      "quintets": 2002,
+      "triples": 136
+    },
+    "quartets15": {
+      "avoiding_costs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "avoiding_sizes": [
+        11,
+        5,
+        4,
+        6
+      ],
+      "facets": 27,
+      "failed_quintets": 0,
+      "marked_union": 15,
+      "minimum_covers": 1,
+      "pairs": 105,
+      "piercing_number": 3,
+      "quintets": 3003,
+      "triples": 174
+    },
+    "quartets16": {
+      "avoiding_costs": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "avoiding_sizes": [
+        12,
+        6,
+        4,
+        6
+      ],
+      "facets": 27,
+      "failed_quintets": 0,
+      "marked_union": 16,
+      "minimum_covers": 1,
+      "pairs": 120,
+      "piercing_number": 3,
+      "quintets": 4368,
+      "triples": 220
+    }
+  },
+  "dihedral_lrat": {
+    "17": {
+      "premises": 15,
+      "rup_additions": 6
+    },
+    "18": {
+      "premises": 15,
+      "rup_additions": 6
+    },
+    "19": {
+      "premises": 33,
+      "rup_additions": 10
+    },
+    "20": {
+      "premises": 40,
+      "rup_additions": 14
+    },
+    "21": {
+      "premises": 73,
+      "rup_additions": 31
+    },
+    "22": {
+      "premises": 61,
+      "rup_additions": 22
+    },
+    "23": {
+      "premises": 203,
+      "rup_additions": 57
+    },
+    "24": {
+      "premises": 18,
+      "rup_additions": 9
+    },
+    "25": {
+      "premises": 1304,
+      "rup_additions": 538
+    },
+    "26": {
+      "premises": 1649,
+      "rup_additions": 1073
+    },
+    "27": {
+      "premises": 1949,
+      "rup_additions": 1085
+    },
+    "28": {
+      "premises": 3713,
+      "rup_additions": 6200
+    },
+    "29": {
+      "premises": 2837,
+      "rup_additions": 2045
+    },
+    "30": {
+      "premises": 1362,
+      "rup_additions": 470
+    }
+  },
+  "incidence": {
+    "latin_symbol_positions": 120,
+    "marginal_rank_bound": 25,
+    "repeated_representative_tests": 4104,
+    "sector_orientations": 8,
+    "six_track_points": 24,
+    "six_type_multisets": 252,
+    "upper_bound": 193
+  },
+  "lrat_proofs": 17,
+  "refined_group_multisets": 462,
+  "six_point_families": {
+    "bipartite": {
+      "elementary_collapses": 190,
+      "facets": 51,
+      "failed_quintets": 0,
+      "five_facet_covers": 0,
+      "fractional_piercing": "1115/274",
+      "labels": 23,
+      "pairs": 241,
+      "piercing_number": 6,
+      "quintets": 33649,
+      "triples": 421
+    },
+    "pairwise": {
+      "elementary_collapses": 200,
+      "facets": 70,
+      "failed_quintets": 0,
+      "five_facet_covers": 0,
+      "fractional_piercing": "561/134",
+      "labels": 23,
+      "pairs": 253,
+      "piercing_number": 6,
+      "quintets": 33649,
+      "triples": 401
+    },
+    "separated": {
+      "facets": 156,
+      "failed_quintets": 0,
+      "labels": 36,
+      "max_groups_hit_twice": 1,
+      "pairs": 630,
+      "piercing_number": 6,
+      "quintets": 376992,
+      "triples": 1632
+    },
+    "tangents": {
+      "distinct_tangents": 184,
+      "facets": 70,
+      "failed_quintets": 0,
+      "labels": 23,
+      "pairs": 253,
+      "piercing_number": 6,
+      "quintets": 33649,
+      "triples": 401
+    }
+  },
+  "status": "passed",
+  "structural": {
+    "affine_obstruction": {
+      "completion_covers": {
+        "1": 6,
+        "2": 5
+      },
+      "face_cover": 7,
+      "induced_boundary_rank": 9,
+      "induced_triangles": 10,
+      "labels": 26,
+      "maximal_face_counts": [
+        13,
+        156,
+        260
+      ],
+      "quintets": 65780,
+      "triangles": 728
+    },
+    "ear_sectors": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "enlarged_ear_sectors": [
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "normalized_signed_prefixes_and_completions": [
+      8,
+      0
+    ]
+  },
+  "tangent_pools": {
+    "c4": {
+      "4": {
+        "bad_quintet_cuts": 24,
+        "point_cover_cuts": 1,
+        "pool": 10,
+        "selections": 210
+      },
+      "5": {
+        "bad_quintet_cuts": 15,
+        "point_cover_cuts": 0,
+        "pool": 10,
+        "selections": 252
+      },
+      "6": {
+        "bad_quintet_cuts": 10,
+        "point_cover_cuts": 0,
+        "pool": 10,
+        "selections": 210
+      },
+      "7": {
+        "bad_quintet_cuts": 8,
+        "point_cover_cuts": 0,
+        "pool": 10,
+        "selections": 120
+      }
+    },
+    "d3": {
+      "4": {
+        "bad_quintet_cuts": 8,
+        "point_cover_cuts": 0,
+        "pool": 10,
+        "selections": 210
+      }
+    },
+    "free": {
+      "24": {
+        "bad_quintet_cuts": 70,
+        "point_cover_cuts": 0,
+        "pool": 28,
+        "selections": 20475
+      }
+    },
+    "v4": {
+      "6": {
+        "bad_quintet_cuts": 12,
+        "point_cover_cuts": 0,
+        "pool": 10,
+        "selections": 210
+      }
+    }
+  }
+}

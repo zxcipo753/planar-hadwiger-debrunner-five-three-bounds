@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation below."
+title: "Piercing planar convex families with the (5,3) property"
+type: software
+authors: &authors
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+date-released: "2026-12-09"
+version: "1.0.0"
+license: MIT
+preferred-citation:
+  type: unpublished
+  authors: *authors
+  title: "Piercing planar convex families with the (5,3) property"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 9, 2026."

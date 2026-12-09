@@ -1,0 +1,709 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.94in,bottom=0.92in,left=1.04in,right=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,tikz}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{194655}
+\definecolor{rust}{HTML}{9B492B}
+\definecolor{teal}{HTML}{267878}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Piercing planar convex families with the (5,3) property},
+  pdfauthor={Qian Peng and Peiwei Wu},pdfkeywords={Hadwiger-Debrunner number, planar convex sets, piercing number, KKM theorem, separated intervals}}
+\usetikzlibrary{arrows.meta,calc}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HD}{\mathrm{HD}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\cost}{\tau}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.4em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\title{\bfseries Piercing planar convex families\\ with the \texorpdfstring{$(5,3)$}{(5,3)} property}
+\author{\href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}\quad and\quad \href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If some three of every five members of a finite family of planar convex sets have a common point, then 193 points pierce the family. A crossing supplied by the KKM theorem reduces the problem to piercing convex sets whose pair intersections meet six lines. Three of the lines can be chosen parallel. Convex interpolation on these three lines excludes the Latin square that would obstruct a 24-point transversal. We give explicit families attaining piercing number six, a lower bound previously recorded by Lee, and determine the fractional piercing numbers of two 23-member examples. Four triple-free quartets can avoid the four closed sectors of one crossing on as few as twelve labels. We also give restrictions on a possible seven-point example, including a five-point transversal for every extension of the ears of a strictly convex heptagon.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} 52A35 (primary), 52C10, 05D05.\\
+\textit{Keywords.} Hadwiger--Debrunner number, piercing, convex nerve, KKM theorem.
+
+\section{The planar five-set problem}\label{sec:intro}
+
+For a family $\F$ of nonempty sets in the plane, let $\tau(\F)$ be the minimum number of points meeting every member, and put $\tau(\varnothing)=0$. The $(p,q)$ property requires that some $q$ of every $p$ distinct labels have a common point. The planar Hadwiger--Debrunner number $\HD_2(p,q)$ is the supremum of $\tau(\F)$ over finite families of at least $p$ nonempty compact convex sets with this property.
+
+Hadwiger and Debrunner determined the value $p-q+1$ when $p<2(q-1)$ in the plane \cite{HD}. Alon and Kleitman proved finiteness throughout $p\ge q\ge3$ \cite{AK}. The estimates of Keller, Smorodinsky and Tardos \cite{KST} treat the dependence on $p,q$, and the planar lower bounds of Keller and Smorodinsky \cite{KS} use arrangements with controlled concurrences as $p$ grows. At $q=3$, the nearby fixed case $p=4$ admits particularly strong bounds. Kleitman, Gy\'arf\'as and T\'oth proved that thirteen points suffice \cite{KGT}, McGinnis reduced this to nine \cite{McG}, and Lee's preprint gives the exact value four \cite[Theorems 1.1 and 1.2]{Lee}.
+
+At $p=5$ a family can contain four members none of whose triples meet. A fifth member must meet one of their six pair intersections, but that pair can depend on the fifth member. The issue is how to find points that serve many of these choices simultaneously. Our upper bound uses one crossing to choose the pairs whose intersections will be detected, and three further pairs of lines to detect them.
+
+\begin{theorem}\label{th:upper}
+Every finite planar convex family with the $(5,3)$ property has $\tau\le193$.
+\end{theorem}
+\begin{theorem}\label{th:lower}
+There are $(5,3)$ families of piercing number six consisting of 23 pairwise-intersecting quadrilaterals, and of 23 quadrilaterals whose disjointness graph is $K_{4,3}$ together with isolated vertices. The first nerve also has a general-position realization on crossings of parabola tangents. There is a 36-quadrilateral example with a counting proof of its piercing number.
+\end{theorem}
+
+Thus $6\le\HD_2(5,3)\le193$. Lee records the lower bound six in the table at the end of Section~3 of \cite{Lee} and omits the constructions for those entries. The coordinates and proofs in Section~\ref{sec:examples} give independent realizations. For the two 23-member nerves we also certify fractional piercing numbers $561/134$ and $1115/274$, respectively.
+
+Call four distinct labels a \emph{bad quartet} if none of their triples has a common point. For the four open sectors $R_i$ of a proper crossing, numbered in cyclic order, let $C_i$ consist of the members missing $\overline R_i$. Indices of sectors are taken modulo four.
+\begin{theorem}\label{th:quartets}
+Let $\F$ have the $(5,3)$ property. If each $C_i$ contains a bad quartet $Q_i$, then $|\bigcup_i Q_i|\ge12$. Equality is possible with four different quartets. Every union size from 12 through 16 occurs. At size 16 the four quartets can be label-disjoint in a general-position quadrilateral family with $\tau=3$. Four additional polygons on a twelve-label core can instead give $\tau=4$.
+\end{theorem}
+\begin{theorem}\label{th:barrier}
+A planar $(5,3)$ family on at most 16 labels has $\tau\le6$. If the family contains the seven consecutive ear triangles of a strictly convex heptagon, five points determined by the heptagon pierce the entire family, even for infinitely many additional members. A $(5,3)$ family consisting of at most eleven antipodal pairs, all missing the center, has $\tau\le6$.
+\end{theorem}
+
+We use the \emph{nerve} of a labeled family, with a face for each subfamily having a common point. Its minimum face-cover number equals $\tau$ because each face supplies a point and the labels through any point form a face. In the plane a subfamily of size at least three is a face if all its triples are faces, by Helly's theorem. Distinct labels may represent the same set. For arbitrary finite convex sets we can retain one witness for each nonempty intersection and replace each member by the hull of the witnesses it contains. This preserves the nerve and yields compact polygons, possibly lower dimensional. All finite-family bounds below therefore apply also to the original sets.
+
+\section{Crossings and transversals to pair intersections}\label{sec:cross}
+
+A convex set meeting all four closed sectors of a proper crossing contains its vertex $o$. Indeed, take a witness in each sector. If their compact convex hull missed $o$, a linear functional strictly separating it from $o$ would exclude one entire closed sector. Consequently $o$ pierces every member outside $\bigcup_i C_i$. The difficulty is to find one crossing at which all four costs $\tau(C_i)$ are informative.
+
+\begin{lemma}[Second KKM theorem for sector costs]\label{lem:second}
+Let $\F$ be a finite family of nonempty compact convex sets, and put
+\[
+ h=\max\bigl(\{1\}\cup\{\tau(\{F\in\F:F\cap Z=\varnothing\}):Z\in\F\}\bigr).
+\]
+If $k\ge h$ is an integer and $\tau(\F)>4k+1$, some proper crossing has $\tau(C_i)>k$ for all four sectors.
+\end{lemma}
+\begin{proof}
+We first arrange that the members are full-dimensional polygons, with distinct vertices and no three distinct vertices collinear. Every originally empty intersection remains empty in sufficiently small simultaneous closed neighborhoods, by finiteness and compactness. Enclose each original set in a polygon lying in such a neighborhood, leaving a positive margin on both boundaries before perturbing the vertices. The polygons contain their originals and have the same nerve. Every subfamily has the same cost, as does every disjoint neighborhood. A class of enlarged sets avoiding a closed sector gives a class of originals with at least that cost at the same crossing.
+
+Place these polygons in the interior of a closed disk $D$ strictly inside the unit circle. Fix $z_0$ on that circle and put $z_1,z_2,z_3$ successively around it using normalized arc lengths $x_0,x_1,x_2,x_3$, with $\sum x_i=1$. Join $z_0z_2$ and $z_1z_3$. At positive parameters the chords cross properly. The sector containing the open arc $z_i z_{i+1}$ is sector $i$. This parametrization also underlies McGinnis's chord argument \cite[\S2]{McG}. In the simplex $\Delta_\delta=\{x:x_i\ge\delta\}$, $0<\delta<1/4$, the set
+\[
+ D_i(k)=\{x:\tau(C_i(x))\le k\}
+\]
+is closed. Indeed, any family witnessing a larger cost remains disjoint from the moving closed sector near $x$, by compactness.
+
+For all sufficiently small $\delta$, every proper face of $\Delta_\delta$ is covered by the $D_i(h)$ indexed by its vertices. To see this, take a contrary sequence $\delta\downarrow0$ on a fixed proper face type and pass to a limit $x$. Every $i$ with $x_i>0$ is active ($x_i^{(\delta)}>\delta$) eventually. If a closed sector with active index contains a whole polygon $Z$, its avoiding class is in the disjoint neighborhood of $Z$. An empty avoiding class also suffices. There are three types of limits.
+
+\smallskip\noindent\emph{One positive arc.}
+All endpoints and the crossing approach the same circle point. In the disk the closure of any sector is contained in the convex hull of its bounding arc and the crossing. The three short sectors therefore miss $D$ eventually. The remaining sector contains all the polygons.
+
+\smallskip\noindent\emph{Three positive arcs, or two adjacent positive arcs.}
+In the first case the two limiting secants meet at the coalesced endpoint. In the second case three endpoints coalesce, and the crossing belongs to a chord shrinking to that point. Again the vanishing sectors miss $D$ eventually. Viewed from the crossing, which is now outside $D$, its directions form an interval of length less than $\pi$. It meets the interiors of at most three consecutive sectors, since any three consecutive boundary rays include opposite rays. Count sectors met by the interior of $D$ so that tangencies of $D$ do not matter. All counted sectors have positive limiting indices. If three are met, either the middle avoiding class is empty or a polygon in it lies wholly in one outer closed sector, since its directions form an interval missing the middle sector. With two sectors, a polygon avoiding one lies in the other. With one, all polygons lie there.
+
+\smallskip\noindent\emph{Two opposite positive arcs.}
+Both chords approach the same nondegenerate secant $L$. Each compact subset of either open half-disk lies eventually in the sector of the corresponding positive arc, by convergence of the two bounding lines with their chosen sides. A polygon in either open half-plane gives the required whole member. Otherwise all polygons meet $L$. Those crossing $L$ meet both positive sectors eventually. Each remaining polygon has $L$ as a supporting line and has a vertex on it. At most two such polygons exist by general position. Each meets the positive sector on its interior side eventually. Thus the sum of the two avoiding-class sizes is at most two and one has cost at most one.
+
+\smallskip
+This proves the face assertion. If every proper crossing had at least one cost at most $k$, the four closed sets $D_i(k)$ would cover $\Delta_\delta$ and satisfy the face condition. The closed Knaster--Kuratowski--Mazurkiewicz lemma gives a common point \cite{KKM}. At its crossing, $k$ points for each class together with $o$ pierce $\F$, a contradiction.
+\end{proof}
+
+For a $(5,3)$ family, adjoining a member to any four of its disjoint neighbors shows that its disjoint neighborhood has the $(4,3)$ property. Thus $h\le13$ by \cite{KGT}, with the vacuous cases costing at most three. When every $C_i$ costs more than $h$, no member lies in any one closed sector. In particular opposite avoiding classes have no common label, since a convex member missing two opposite closed sectors would lie in one of the other two open sectors.
+
+The next application of KKM serves a different purpose. A test set $T$ is worth detecting if the labels missing it are inexpensive to pierce. Prescribing the direction of one line here will produce parallel lines later.
+
+\begin{lemma}[Two-line detection]\label{lem:detect}
+Let $\G$ be a finite family of nonempty compact convex sets and let $\mathcal T$ be a finite list of nonempty compact convex tests. Write $\G_T=\{G\in\G:G\cap T=\varnothing\}$. If $\tau(\G)>4u+1$ for an integer $u\ge0$, two lines together meet every test with $\tau(\G_T)\le u$. One line can have any prescribed direction.
+\end{lemma}
+\begin{proof}
+Retain the qualifying tests. An empty list or a list with a common line transversal is immediate. Take the prescribed direction horizontal and a disk of radius $r$ centered at zero containing every test in its interior. Use the chord simplex above, now with $z_0=(-r,0)$ fixed. At a zero-length chord use the tangent at its endpoint. This convention gives continuously varying \emph{sided} lines even when several endpoints coalesce. In detail, for a positively oriented arc starting at angle $\theta$ of length $2\pi t$, the open chord side towards that arc in the disk has inequality
+\[
+ (\cos(\theta+\pi t),\sin(\theta+\pi t))\cdot y> r\cos(\pi t).
+\]
+At $t=0$ the open side is empty in the disk, and at $t=1$ it contains the disk interior. Opposite sides come from the complementary arc. Define the open region of index $i$ by the two side choices corresponding to the arc $z_i z_{i+1}$.
+
+Suppose no chord pair covers all tests. At every parameter some connected test misses both lines, hence is wholly in one open sign region. Such a region can be nonempty in the disk interior only if its indexed arc is positive. Indeed, from a strictly feasible point one can move to the circle along a nonzero common recession direction of its two half-planes. Strict feasibility persists on an open arc of the circle there. The intersection of the two chosen circle arcs is exactly the indexed open arc, up to coinciding endpoints. This also treats coincident secants and tangent lines. The parameters for which a whole test lies in a given open region form an open set by compactness. These four open sets cover the simplex and cover each face by its active indices. Open KKM gives a common parameter, necessarily interior. This is the chord-cover argument of Gomez-Navarro and Rold\'an-Pensado \cite[\S3]{GR} with a fixed endpoint.
+
+Choose a test in each open sector there. Use at most $u$ points for the members of $\G$ missing each test. Every surviving member meets all four sectors and contains the crossing. This contradicts $\tau(\G)>4u+1$. Hence a detecting chord pair exists for every sufficiently large $r$.
+
+Take $r\to\infty$. Under the standing assumption that no one line meets all tests, each line of every detecting pair hits a test. A tangent at a collapsed chord misses the interior disk, and coincident chords would provide a single transversal. Both lines thus meet a fixed compact disk containing the tests. Represent them by unit normals and bounded offsets, and extract a common convergent subsequence. The line through $(-r,0)$ also goes through a point of the fixed disk, so its limiting direction is horizontal. For each test the condition that at least one line meets it is closed. Along a subsequence, a fixed one of the two lines meets the test in points converging inside it. The two limiting lines detect all the tests, as required.
+\end{proof}
+
+\section{Ordering intersections on opposite sides}\label{sec:order}
+
+We shall retain labels according to a real parameter while controlling the number of points still needed. In any ordered list of cost at least $2t-1$, let the pivot be the first label at which the prefix costs $t$. The suffix starting at the pivot costs at least $t$, since the strict prefix costs at most $t-1$. For two lists ordered on the same real axis, compare pivots and take the prefix at the lower pivot and the suffix at the higher. Each retained list costs at least $t$ and their parameters are weakly separated. This uses monotonicity, subadditivity, and the fact that one label increases cost by at most one.
+
+\begin{lemma}[Half-plane selection]\label{lem:half}
+Given a line $L$ and two families of cost at least $4t-2$ each, one can retain a subfamily of cost at least $t$ from each so that all mixed pair intersections are contained in the same open half-plane of $L$.
+\end{lemma}
+\begin{proof}
+Take $L=\{y=0\}$. For one family of cost at least $2m$ we first choose $s$ so that the labels with trace strictly left of $s$ and those with trace strictly right of $s$ each cost at least $m$. An empty trace counts on both sides. If empty traces already cost $m$, any $s$ works. Otherwise sweep the right endpoints of the nonempty compact interval traces. At the first endpoint $e$ where the intervals ending at or before $e$, together with the empty traces, cost at least $m$, the strictly left class costs at most $m-1$. All labels through $(e,0)$ cost one. The strictly right class at $e$ therefore costs at least $m$. Take $s$ just after $e$ and before the next distinct endpoint of either kind.
+
+Use the smaller of the two families' cuts for its left class, and the larger cut for its right class. At any intermediate $s$ a retained left member $F$ satisfies $x<s+v_Fy$ throughout, and a right member $G$ satisfies $x>s+w_Gy$. For a nonempty left trace, strictly separate the compact $F$ from the closed right ray $\{(x,0):x\ge s\}$. The coefficient of $x$ in the separating functional is nonnegative because the ray extends to the right. Zero would violate strictness at the trace. Normalize it to one. The right trace is treated by reflection. A member with empty trace lies at positive distance on one side of $L$, so a slope of sufficiently large magnitude and suitable sign works. Apply the pivot observation to the two lists of slopes with $m=2t-1$. A mixed point satisfies $(v_F-w_G)y>0$. The weak separation of slopes fixes the sign of $y$ at every such point. Equality of slopes gives an empty intersection.
+\end{proof}
+
+Suppose a proper crossing has four avoiding classes of cost at least 49. An affine change makes its open sectors $R_0,R_1,R_2,R_3$ the northeast, northwest, southwest and southeast quadrants. For $F\in C_0$, strict separation from $\overline R_0$ gives $ux+vy<0$ on $F$ with $u,v\ge0$. Compactness permits a perturbation to $u,v>0$. The same argument for $G\in C_2$ gives the reverse inequality with positive coefficients. Thus
+\[
+                   y<-s_Fx \quad(F\in C_0),\qquad y>-s_Gx\quad(G\in C_2).
+\]
+Compare slope pivots with $t=25$. If every retained $s_F\le s_G$, mixed intersections have $x>0$ and $y<0$. The opposite ordering gives $x<0$ and $y>0$. Independently rotate the construction for $C_1,C_3$. The retained families each cost at least 25, and the mixed intersections of each opposite pair of colors are confined to one flanking quadrant.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.83,>=Stealth,font=\small]
+\fill[teal!11] (0,0) -- (2.6,-.91) -- (2.6,-2.08) -- cycle;
+\draw[->,gray] (-2.5,0)--(2.95,0) node[right] {$x$};
+\draw[->,gray] (0,-2.25)--(0,2.14) node[above] {$y$};
+\draw[thick,teal] (-2.3,.805)--(2.6,-.91);
+\draw[thick,rust] (-2.3,1.84)--(2.6,-2.08);
+\node at (1.6,.75) {$R_0$}; \node at (-1.65,1.73) {$R_1$};
+\node at (-1.5,-1) {$R_2$}; \node at (1.18,-1.8) {$R_3$};
+\begin{scope}[xshift=5.05cm]
+\node[anchor=west,teal] at (0,1) {$F$ lies below $y=-s_F x$};
+\node[anchor=west,rust] at (0,.22) {$G$ lies above $y=-s_G x$};
+\node[anchor=west] at (0,-.73) {$s_F<s_G$ forces $F\cap G\subset R_3$.};
+\end{scope}
+\end{tikzpicture}
+\caption{Ordering two separating slopes confines a mixed intersection to the shaded wedge.}
+\label{fig:slopes}
+\end{figure}
+
+An opposite pair rules out the triple completed by the color avoiding its designated quadrant. The only two triple types still possible share an adjacent pair $H,J$. Indeed one surviving type consists of $0,2$ and one of $1,3$, and the other consists of $1,3$ and one of $0,2$. Their two shared colors are adjacent. Their members already miss two adjacent closed quadrants, so a mixed $H,J$ intersection lies in the opposite open half-plane. Apply Lemma~\ref{lem:half} to the axis dividing that half-plane, with $t=6$, since the available cost is $25\ge4\cdot6-2$. Every mixed $H,J$ intersection is now in a single open quadrant. Its avoiding color $\A$ is one of the two colors outside $H,J$, and the triple completed by $\A$ is impossible. The other surviving type omits $\A$. We have obtained a target color $\A$ of cost at least 25 and three other colors $\B,\C,\D$ of cost at least six each, such that
+\begin{equation}\label{eq:forbidden}
+  A\cap X\cap Y=\varnothing
+  \quad\text{for }A\in\A,\quad X,Y\text{ from different external colors}.
+\end{equation}
+The incidences in this argument are containments of sets, so \eqref{eq:forbidden} also holds if a label occurs in more than one color. Two of the three external colors came from opposite sectors and hence have disjoint label classes.
+
+\begin{proposition}\label{prop:six}
+Let $\A$ be any target family in a $(5,3)$ family with three external colors of cost at least six, two of them disjoint as label classes. Assume \eqref{eq:forbidden}. There are two detecting lines per external color, one of each pair horizontal, such that every two distinct members of $\A$ meet on the union of the six lines.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{lem:detect} for each external color with $u=1$ and all nonempty pair cells $T=A\cap A'$ of $\A$ as tests. If a nonempty $T$ misses the six lines, the members missing $T$ in each external color cost at least two. They exclude $A,A'$ as labels. If $T$ is empty, delete these two labels from each full external color, leaving cost at least four. In either case each restricted color has empty total intersection and has at least two labels. Colorful Helly \cite[\S3]{Barany} gives a selection $B,C,D$ with empty intersection.
+
+Two of the restricted colors are disjoint as label classes, so their union has at least four labels. If a hollow selection repeats a label $x$, its other label $y$ is disjoint from $x$. Replace one occurrence of $x$ by a label outside $\{x,y\}$ in that position's color if possible. Otherwise both repeated-position colors equal $\{x,y\}$ and the third has a fresh label. Choose $x,y$ in the first two and the fresh label in the third. All three representatives are now distinct and still hollow. In the quintet $A,A',B,C,D$, two targets require a point of $T$, one target is excluded by \eqref{eq:forbidden}, and the three external representatives are hollow. This contradicts $(5,3)$, including when $T$ was empty.
+\end{proof}
+
+\section{Six tracks with three parallel lines}\label{sec:tracks}
+
+On disjoint copies of $d$ lines the traces of a convex member form a separated $d$-interval, allowing empty components. Tardos initiated the topological approach for two intervals \cite{Tardos}. For $d\ge2$ Kaiser's separated bound is $(d^2-d)\nu$, where $\nu$ is the maximum size of a disjoint subfamily \cite{Kaiser,Zerbib}. For six tracks with pairwise meeting traces this gives 30. The order of three parallel tracks permits a smaller bound.
+
+\begin{lemma}\label{lem:tracks}
+Suppose every two distinct members of a finite family of at least two compact convex sets meet on a list of six lines, with three entries parallel to a fixed direction. Then 24 points suffice.
+\end{lemma}
+\begin{proof}
+Delete repetitions and add fresh parallels to the fixed direction until there are six distinct lines. At most three of the original lines had a different direction, so we now have three distinct parallels. Take them horizontal and use increasing $x$ on all three. Identify a compact segment of each track with $[0,1]$, strictly enclosing all its nonempty traces. Four cuts on each segment give five ordered gap lengths. Their parameter space is $P=(\Delta^4)^6$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.8cm,y=.67cm,font=\small]
+\foreach \y/\h in {0/1,1.55/2,3.1/3}{
+ \draw[gray] (0,\y)--(10,\y); \node[anchor=east] at (-.17,\y) {$L_{\h}$};}
+\foreach \x in {1.8,4.1,6.1,8.3}{\draw (\x,-.12)--(\x,.12);}
+\foreach \x in {1.3,3.7,7.1,8.4}{\draw (\x,1.43)--(\x,1.67);}
+\foreach \x in {1.6,4.35,6.9,8.6}{\draw (\x,2.98)--(\x,3.22);}
+\draw[line width=1pt,teal] (1.1,0)--(5,3.1);
+\draw[line width=1pt,rust] (4.7,0)--(7.9,3.1);
+\foreach \x/\y in {1.1/0,3.05/1.55,5/3.1}{\fill[teal] (\x,\y) circle(2.5pt);}
+\foreach \x/\y in {4.7/0,6.3/1.55,7.9/3.1}{\fill[rust] (\x,\y) circle(2.5pt);}
+\node[above,teal] at (5,3.22) {$j$}; \node[above,rust] at (7.9,3.22) {$j'$};
+\node[below,teal] at (1.1,-.1) {$i$}; \node[below,rust] at (4.7,-.1) {$i'$};
+\end{tikzpicture}
+\caption{Two witnesses in increasing gaps on both outer lines give ordered middle points. Two middle points may occupy the same gap.}
+\label{fig:tracks}
+\end{figure}
+
+Suppose every configuration of cuts misses a member. For $e\in[5]^6$ let $U_e$ consist of configurations admitting a member whose nonempty traces lie strictly in the indicated open gaps. Require every indicated gap to have positive length even for an empty trace. These sets are open by compactness and cover $P$, including configurations with repeated cuts or cuts at endpoints. Indeed, a nonempty missed interval fits in a single open gap, and for an empty trace any positive gap can be chosen.
+
+Choose a continuous partition of unity subordinate to this finite open cover (for instance, normalize distances to the complements, using a positive constant for a full-set cover element). Let $g$ be the weighted average of the product vertices $v_e$ selecting these gaps. A zero coordinate of $z$ forces the same coordinate of $g(z)$ to vanish. The product barycenter $b$ is in the image. To see this apply Brouwer's theorem to the continuous self-map taking the positive part of $z+b-g(z)$ in each block and dividing by its sum, which is at least one. At a fixed point a zero coordinate would have positive image by the face condition. Thus all coordinates are positive, no entry was truncated, the normalizing sums are one and $g(z)=b$.
+
+At this configuration the witnessed tuples admit a probability distribution with all marginal entries $1/5$. Choose such a distribution of smallest support. Its marginal matrix has rank at most $30-5=25$, because summing the five rows of any one block gives the same all-ones row vector. Equating the last five block sums to the first gives five independent row relations. A dependence among more than 25 support columns has both signs, and moving the weights along it to the first zero preserves the marginals. The support therefore has at most 25 elements.
+
+Any two supported tuples agree in a coordinate because their witnesses meet on a real track. If they are the same witness it has at least one nonempty trace, by the pair hypothesis. For a fixed tuple of weight $p$ the expected number of agreements is $6/5$. It is at least $6p+1-p$, giving $p\le1/25$. Equality is forced throughout. There are exactly 25 tuples of weight $1/25$, every two distinct ones agree exactly once, and each coordinate value occurs five times. To see that each supported witness meets every track, fix a coordinate and choose another tuple agreeing there. Their witnesses meet on a real track, and only this coordinate agrees.
+
+Index tuples by the gaps $i,j$ on the lowest and highest parallels. No two tuples give the same pair, so all 25 pairs occur. Their middle gap $M_{ij}$ is a Latin square, since repeating a value in a row or a column would give two agreements. Convexity implies
+\begin{equation}\label{eq:latin}
+        M_{ij}\le M_{i'j'}\qquad\text{whenever }i<i',\ j<j'.
+\end{equation}
+Choose a point of each witness on each outer parallel and interpolate between its two points. The ordering on both outer lines is strict, hence so is the ordering of the interpolated coordinates at the middle height. These middle points lie in the specified gaps (Figure~\ref{fig:tracks}). Among the four occurrences of 1 in rows $2,\ldots,5$ the columns are distinct. One is in column $j\ge3$. Equation~\eqref{eq:latin} forces both $M_{11}$ and $M_{12}$ to equal 1, a contradiction.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+If $\tau>193=4\cdot48+1$, Lemma~\ref{lem:second} applies with $k=48\ge h$. The opposite-slope pivots retain subfamilies of cost at least 25 in each color, since $49=2\cdot25-1$. Lemma~\ref{lem:half} retains cost six in the two adjacent colors. Proposition~\ref{prop:six} and Lemma~\ref{lem:tracks} then give $\tau(\A)\le24$, contradicting $\tau(\A)\ge25$.
+\end{proof}
+
+There is a useful residue of Proposition~\ref{prop:six} after discarding two lines. A \emph{matching of traces} means that traces of different labels are disjoint on every retained line, with empty traces permitted.
+\begin{proposition}\label{prop:four}
+For the lines of any two external colors, every matching of target traces comes from a subfamily with a common point in the plane.
+\end{proposition}
+\begin{proof}
+Consider a pair cell $T$ from this subfamily. It is nonempty by Proposition~\ref{prop:six}, and misses the four retained lines. In the remaining external color, say $\D$, the members missing $T$ have cost at most one. Otherwise the colorful argument of Proposition~\ref{prop:six}, using just the four lines and this additional cost assumption, gives a bad quintet.
+
+Suppose three matched labels $A_1,A_2,A_3$ have empty intersection. Spend at most one point per pair cell to hit the members of $\D$ missing that cell. Every survivor meets all three cells. Choose points $p_{12},p_{23},p_{31}$ in them. Their triangle is nondegenerate, since coincident vertices or a middle vertex on the opposite segment would lie in all three sets. Its boundary lies in $U=A_1\cup A_2\cup A_3$. Some point $w$ of its interior lies outside $U$. Indeed, index its three vertices $p_{12},p_{23},p_{31}$ by $1,2,3$. Each belongs to its indexed set, and each edge is contained in one of its endpoint sets. If $U$ covered the triangle, closed KKM applied to the three restrictions would give a triple intersection. As the three vertices vary in their pair cells, linear interpolation gives a homotopy of the boundary in $U$. Its winding number about $w$ stays nonzero. A surviving convex member admits one choice of all three vertices within it and so contains $w$. Four points would pierce $\D$, contrary to its cost of at least six. Every triple of matched labels is therefore good, and Helly finishes. The cases of one or two labels follow directly.
+\end{proof}
+
+
+\section{Four explicit six-point families}\label{sec:examples}
+
+Any three lines of a pencil pass through its center. Two pencils alone can be pierced by two points. Our constructions replace a line by several quadrilaterals with different transverse shifts. A short common piece of each group preserves selected triple intersections, while separation of the shifts limits what a point can do for two groups at once.
+
+\subsection{Two 23-member constructions}
+
+Use six carriers $x=s_i y+b_i$, $0\le i\le5$, with $b_0=b_1=b_2=0$ and $b_3=b_4=b_5=60$. For a scale $B$, put
+\[
+ V_i(y,e)=\bigl(B((s_i-2)y+b_i-30)+e,\ y\bigr).
+\]
+In each row the core heights are $u,v$ and the end heights are $a,d$. For each shift $h$ take the convex hull of
+\[
+ V_i(u,-w_i),\quad V_i(u,w_i),\quad V_i(v,-w_i),\quad V_i(v,w_i),\quad V_i(a,h),\quad V_i(d,h).
+\]
+Its four extreme points give one quadrilateral. Groups $1,4$ have positive $w_i$ and all others have $w_i=0$.
+
+\begin{center}\small
+\begin{tabular}{c@{\qquad}rrr@{\qquad}rrr}
+\toprule
+&\multicolumn{3}{c}{Pairwise family}&\multicolumn{3}{c}{Family with disjoint pairs}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$i$&$s_i$&$[u,v]$&$[a,d]$&$s_i$&$[u,v]$&$[a,d]$\\
+\midrule
+0&0&$[-16,-11]$&$[-22,2]$&0&$[-21,-11]$&$[-32,2]$\\
+1&1&$[-1,1]$&$[-32,2]$&1&$[-1,1]$&$[-62,2]$\\
+2&2&$[-61,-29]$&$[-62,2]$&4&$[29,61]$&$[-62,62]$\\
+3&3&$[-31,-19]$&$[-62,2]$&2&$[-61,-29]$&$[-62,32]$\\
+4&4&$[-1,1]$&$[-32,2]$&3&$[-1,1]$&$[-22,62]$\\
+5&5&$[-21,-14]$&$[-22,2]$&5&$[-61,-14]$&$[-62,2]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $(B,w_1,w_4)=(9,3,3)$ for the first family and $(26,4,4)$ for the second. In the four zero-width groups the shifts are $(-3,-1,1,3)$. The positive-width shifts are $(-14,-4,4,14)$ and $(-20,-12,12,20)$ respectively. In both examples omit the last shift in group 4. Label vertices of the nerve by group and then by increasing shift, starting at zero.
+
+We give the exact incidence test, which also applies to the examples below. Enumerate all polygon vertices and every intersection of two nonparallel edges lying on both closed segments. Record the labels through each point and retain the inclusion-maximal masks. These are precisely the maximal faces, since any nonempty intersection is a compact polygon, segment or point with an extreme point in the enumeration. An endpoint of a collinear overlap is included as a vertex or as a crossing on a third edge. As an independent calculation, clip one polygon by the closed half-planes of a second and the result by those of a third. Include boundary points throughout, retaining segment and singleton results. Helly reconstructs the same maximal faces from the resulting pair and triple tests.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Family & Pairs & Triples & Maximal faces & Quintets & Bad quintets\\
+\midrule
+Pairwise quadrilaterals &253&401&70&33,649&0\\
+Quadrilaterals with disjoint pairs &241&421&51&33,649&0\\
+Separated scales &630&1,632&156&376,992&0\\
+Tangent quadrilaterals &253&401&70&33,649&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The missing pairs in the second row are precisely the twelve between groups 1 and 4. In either compact example one point per group suffices. For the lower bound, the numbers of five-facet covers are zero in both rows, among $\binom{70}{5}=12{,}103{,}014$ and $\binom{51}{5}=2{,}349{,}060$ choices. To reproduce the count, order the facets, fix the first three, and intersect, over each uncovered label, the lists of pairs of later facets whose union contains that label. The sum of the resulting list sizes counts every cover once. A cover with fewer facets could be extended to five. The next construction proves the same lower bound without a cover enumeration.
+
+\subsection{Six groups at separated scales}\label{sub:separated}
+
+Work in the original coordinates with $s_i=i$ and the intervals $I_i=[u,v]$ of the pairwise family. Write $z_i=x-iy-b_i$. For $t=0,\ldots,5$ take the hull of the rectangle $y\in I_i,\ |z_i|\le w_i$ and the segment $-80\le y\le20,\ z_i=h_{it}$, where
+\[
+ (w_i,h_{it})=
+ \begin{cases}(10^{-21},10^{-2-3t}),&i=1,4,\\
+ (0,10^{-24-3t}),&i=0,2,3,5.
+ \end{cases}
+\]
+Multiplication of both coordinates by $10^{39}$ gives integer vertices.
+
+A junction belongs to a group whose core contains its height with margin at least one. Groups 1 and 4 own the pencil centers. The table gives the mixed assignments.
+\[
+\begin{array}{c|ccc}
+   &3&4&5\\ \hline
+0&3&0&0\\ 1&3&\text{unused}&5\\ 2&2&2&5
+\end{array}
+\]
+For an assigned pair $i,j$ the shifted line of the nonowner crosses the owner's core axis within $10^{-2}$ of the original height, since $|i-j|\ge1$. The crossing belongs to every owner copy and the chosen nonowner copy. At either three-line junction the two outside slopes are symmetric about the middle slope. Their shifted lines cross at deviation equal to the mean of their shifts from the middle carrier, at most $10^{-24}$. Their height differs from zero by at most $10^{-24}$, so any one member from each group of a pencil has a common point. All these heights are strictly between $-80$ and $20$.
+
+Write $i\to j$ if two copies of group $i$ meet any one copy of $j$ by the junction assignments. In group order the outgoing lists are $45,02,34,01,35,12$. Three copies of one group meet in their core. Five different groups contain a complete pencil. For multiplicities $2,1,1,1$, unless the repeated group $i$ points to a singleton, the three other groups are forced. They and $i$ contain the first pencil for $i=0,2,4$ and the second for $i=1,3,5$. For multiplicities $2,2,1$ the only repeated pairs without an arrow in either direction are $02,14,35$. For $14$ either repeated group points to the singleton. For $02$ and $35$ the only exceptions are respectively 1 and 4, each completing a pencil. This proves $(5,3)$.
+
+If a point in an $i$-polygon has height at distance at least $1/2$ from $I_i$, its convex representation by a core point and a shifted point puts weight at least $1/200$ on the latter, since the entire height range is 100. Hence
+\[
+                     h_{it}/200-w_i\le z_i\le h_{it}+w_i .
+\]
+Within a group these six intervals are disjoint because successive shifts have ratio 1000, and in a positive-width group the larger of two neighboring shifts is at least $10^{-14}$. A point hitting two copies must have height within $1/2$ of the core interval. Also $|z_i|<1/50$ throughout, so any point meeting two groups $i,j$ has height within $1/25$ of their carrier crossing $y_{ij}$. But
+\[
+ \min_{i<j}\max\{\dist(y_{ij},I_i),\dist(y_{ij},I_j)\}=2 .
+\]
+This is a comparison of fifteen heights, $0$ within a pencil and $60/(i-j)$ between pencils. The minimum occurs at $05$. Since $1/2+1/25<2$, a point can hit two copies in at most one group. Five points would have to hit two copies in each of six groups of size six. Thus $\tau=6$.
+
+\subsection{Vertices on a simple arrangement of tangents}
+
+The tangents to $y=x^2$ at parameters $s,t$ meet at $((s+t)/2,st)$. At every point strictly below the parabola the two parameters are real and distinct. Any finite compact planar convex nerve can be realized by hulls of such intersections with distinct rational parameters throughout. First take inner witness polygons, translate them strictly below the parabola, and thicken them slightly by a polygon with interior. All required intersections now have an interior margin and all empty intersections persist by compactness. Small changes of vertices preserve both properties. Approximate each pair of tangent parameters by two rationals, avoiding all previously used values. Three distinct tangents cannot concur, since the tangents through a point are the roots of a quadratic.
+
+For an explicit general-position version of the pairwise example, use each quadrilateral's centroid of vertices $c$ and replace a vertex $v$ by $v+(v-c)/10^5-(0,100)=(x,y)$. Put $D=10^{10}$ and use the two integers
+\[
+  \lfloor Dx\rfloor\ \pm\ \bigl\lfloor D\sqrt{x^2-y}\bigr\rfloor .
+\]
+Take the smaller first, increasing any used integer to the first unused integer above it. Use group order and counterclockwise vertex order starting at the lexicographically smallest vertex. Form the four crossings with these numerators over $D$, and restore the same boundary order. In this order replace the two sorted integer numerators at each vertex, successively, by $10^{10}a+j^3$ for occurrence numbers $j=1,\ldots,184$. The new denominator is $D'=10^{20}$. For final numerators $a,b$ the scaled integer vertex is $(D'(a+b),2ab)$, with plane scale $2(D')^2$. The quadratic recovers all 184 distinct numerators exactly. The 92 vertices have no collinear triple, and the 92 polygon edge lines have no parallel pair or triple concurrence. Both computations of the nerve give the original 70 labeled maximal faces. This proves Theorem~\ref{th:lower}.
+
+\section{Fractional piercing and triple density}\label{sec:frac}
+
+For the set $\mathcal M$ of maximal faces of the true nerve, fractional piercing minimizes $\sum_{M\in\mathcal M}x_M$ over $x_M\ge0$ subject to $\sum_{M\ni i}x_M\ge1$ for each label $i$. Its dual maximizes $\sum_i y_i$ over $y_i\ge0$ subject to $\sum_{i\in M} y_i\le1$ for all $M$. It follows by normalization that the smallest possible maximum point depth for a probability on the labels is $1/\tau^*$.
+
+\begin{proposition}\label{prop:frac}
+The pairwise and the $K_{4,3}$ examples have $\tau^*=561/134$ and $1115/274$, respectively. Both nerves are $2$-collapsible. Thus a bound $\tau^*\le4$ fails even for pairwise-intersecting planar $(5,3)$ families.
+\end{proposition}
+\begin{proof}
+The following integer data give primal and dual feasible vectors with matching totals. Encode a face $M$ by its integer mask $\sum_{i\in M}2^i$, using the label order of Section~\ref{sec:examples}. Divide the displayed coefficients by $d$ in the respective row. For the pairwise family, $d=402$ and the packing coefficients, grouped in carrier order, are
+\[
+ (70,70,70,70),\ (70,70,43,70),\ (79,79,79,79),\
+ (83,83,83,83),\ (86,86,86),\ (61,61,61,61).
+\]
+For the other family, $d=274$ and the packing coefficients are
+\[
+ (42,42,42,42),\ (42,20,42,20),\ (62,46,46,62),\
+ (58,58,58,58),\ (58,47,58),\ (53,53,53,53).
+\]
+The nonzero cover coefficients are given as $(M,d x_M)$ below.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Mask and numerator}\\
+\midrule
+Pairwise & $(497,21)$&$(760,21)$&$(1268,180)$\\
+&$(2290,180)$&$(61441,159)$&$(61448,159)$\\
+&$(69376,66)$&$(134912,66)$&$(265984,66)$\\
+&$(1015808,42)$&$(1540096,42)$&$(1572879,153)$\\
+&$(2560000,84)$&$(2572288,42)$&$(4661248,84)$\\
+&$(4669440,42)$&$(6291471,69)$&$(7865088,183)$\\
+&$(7867392,24)$&&\\[2pt]
+With disjoint pairs &$(1010,26)$&$(1012,82)$&$(3316,13)$\\
+&$(3320,95)$&$(7936,110)$&$(12032,56)$\\
+&$(61441,95)$&$(61442,69)$&$(1015808,55)$\\
+&$(1540096,55)$&$(1572879,103)$&$(2564096,54)$\\
+&$(2572288,28)$&$(4669440,82)$&$(6291471,76)$\\
+&$(7864368,58)$&$(7864512,58)$&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Checking the facet inequalities from the integer coordinates gives maximum scaled packing load at most $d$, and each vertex receives scaled cover weight at least $d$. The two totals are 1683 and 1115 in the respective units. Weak duality proves optimality. Wegner's theorem gives $2$-collapsibility for every planar convex nerve \cite{Wegner,Tancer}. Here one can also remove a free vertex or edge and all its cofaces, repeating until no vertex remains. The certificate performs 200 such deletions in the pairwise case and 190 in the other.
+\end{proof}
+
+\begin{proposition}[Two pencils]\label{prop:density}
+For every $m\ge3$ there is a pairwise-intersecting $(5,3)$ family on $2m$ labels with $\tau^*=2$ and triple density $(m-2)/(4m-2)$. Consequently a universal asymptotic triple density, used as the sole input to the sharp planar fractional Helly formula, cannot yield point depth $1/6$.
+\end{proposition}
+\begin{proof}
+Choose $m$ lines at each of two centers, all directions distinct, omitting the joining line. Clip to a box containing all crossings. Five lines include three from one pencil. A mixed triple cannot concur, since the center shared by its two same-pencil lines is off the third. The proportion of good triples is
+\[
+     \frac{2\binom m3}{\binom{2m}3}=\frac{m-2}{4m-2}\longrightarrow\frac14 .
+\]
+The centers cover the family and weight $1/m$ on each label is dual feasible. At density $\alpha$ the sharp fractional Helly bound is $1-(1-\alpha)^{1/3}$ \cite{Kalai}. Even at $\alpha=1/4$ it gives $1-(3/4)^{1/3}<1/6$. This limits the scalar-density argument. The exact LP in Proposition~\ref{prop:frac} also uses the incidence of triangles with individual labels. For the relation of colorful to fractional Helly beyond scalar counting, see Holmsen \cite{Holmsen}.
+\end{proof}
+
+
+\section{Bad quartets at a common crossing}\label{sec:quartets}
+
+By Lee's four-point theorem, a closed-sector avoiding class of cost at least five contains a bad quartet. Together with Lemma~\ref{lem:second} at $k=4$ (using $h\le4$ by the same theorem), this would give a bound of 17 if four such quartets could never occur at one crossing. We determine exactly how many labels are needed for the quartets themselves.
+
+\begin{proof}[Lower bound in Theorem~\ref{th:quartets}]
+A label outside $Q_i$ meets the intersection of two labels of $Q_i$, by applying $(5,3)$ to their five labels. In particular it cannot lie wholly in $\overline R_i$. The members of $Q_i$ already miss that sector. With a marked quartet for each sector, no member can avoid two opposite closed sectors, since it would lie in one of the remaining open sectors by connectedness. Each marked label thus occupies one slot or two adjacent slots.
+
+Suppose a point lies in three labels used twice. Choose any closed sector containing the point. The two indices used by each of those labels form an adjacent pair among the three remaining indices. Both possible adjacent pairs contain the middle index, giving a good triple in its marked quartet. Thus the subfamily of twice-used labels has no good triple, including at points on sector boundaries. It has at most four labels by $(5,3)$. The sixteen slots therefore use at least twelve labels.
+\end{proof}
+
+For equality, take $U=(-1000,-1000)$, $V=(-1000,1000)$, $W=(1000,0)$. Put four trapezoids along each oriented side $UV,UW,VW$, in bundles $A,B,C$, respectively. For a side $uv$ use centers $u-(v-u)/50$ and $v+(v-u)/50$. At those centers add the following two transverse intervals in direction $(1,0)$ for $A$ and $(0,1)$ for $B,C$, and take their hull.
+\[
+\begin{array}{c|cccc}
+ i&0&1&2&3\\ \hline
+ \text{first interval}&[0,1]&[0,6]&[5,10]&[9,10]\\
+ \text{last interval}&[0,6]&[9,10]&[0,1]&[5,10]
+\end{array}
+\]
+The overlap pairs are $01,12,23$ at the first end and $02,03,13$ at the last. These complementary paths assign each same-bundle pair to one endpoint. For example the four interval fibers at longitudinal coordinate $t\in[0,1]$ are
+\[
+ [0,1+5t],\quad [9t,6+4t],\quad [5-5t,10-9t],\quad[9-4t,10].
+\]
+For triples $012$, $013$, $023$ and $123$ a common fiber would require $t$ to lie, respectively, in one of the four empty intervals
+\[
+ [2/5,1/4],\qquad [8/9,1/4],\qquad [8/9,1/5],\qquad [3/8,1/5].
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\coordinate (u) at (-2.55,-1.3); \coordinate (v) at (-2.55,1.3); \coordinate (w) at (1.05,0);
+\draw[gray!60,->] (-2.95,.16)--(1.55,.16);
+\draw[gray!60,->] (-.7,-1.55)--(-.7,1.68);
+\draw[line width=3pt,teal] (u)--(v);
+\draw[line width=3pt,rust] (u)--(w);
+\draw[line width=3pt,ink] (v)--(w);
+\foreach \p/\pos/\lbl in {u/below left/U,v/above left/V,w/below right/W}{\fill (\p) circle(1.7pt) node[\pos] {$\lbl$};}
+\node[left] at (-2.57,-.22) {$A$}; \node[below] at (-1.45,-.92) {$B$};
+\node[above] at (-1.45,.92) {$C$};
+\begin{scope}[xshift=4.5cm,yshift=-.07cm]
+\node at (0,1.25) {First end};
+\node at (0,-.42) {Last end};
+\foreach \x/\lbl in {-1.2/0,-.4/1,.4/2,1.2/3}{
+ \fill[teal] (\x,.87) circle(2pt); \node[below] at (\x,.77) {$\lbl$};}
+\draw[thick,teal] (-1.2,.87)--(1.2,.87);
+\foreach \x/\lbl in {-1.2/2,-.4/0,.4/3,1.2/1}{
+ \fill[rust] (\x,-.82) circle(2pt); \node[below] at (\x,-.92) {$\lbl$};}
+\draw[thick,rust] (-1.2,-.82)--(1.2,-.82);
+\end{scope}
+\end{tikzpicture}
+\caption{The three bundles and the two complementary paths at the ends of each side. The crossing is slightly above the level of $W$. Widths are suppressed on the left.}
+\label{fig:triangle}
+\end{figure}
+
+The maximal faces are the 27 four-sets obtained by choosing an edge from each of the two paths incident to a corner. To see this directly, write the transverse offsets in the three bundles as $x+1000$, $y-(x-1000)/2$, and $y+(x-1000)/2$. They range from 0 to 10. At a meeting of two bundles the longitudinal coordinate ($y$ for $A$, $x$ otherwise) differs from its value at their common corner by at most 15. Indeed, for $A$ we have $-1000\le x\le-990$, and at a $B,C$ meeting $|x-1000|\le10$. The third bundle is absent in each case. In normalized coordinates the distance from the corresponding extended end is at most $55/2080<1/36$. All interval bounds have slope of magnitude at most nine, so each moves by less than $1/4$. Nonadjacent intervals of the endpoint path have a gap of at least three and stay disjoint. Conversely, for any two chosen path edges, set each offset to the midpoint of its overlap interval at the end. These midpoints are $1/2,11/2,19/2$, with margin $1/2$. The two offset equations have a unique solution in the same corner range, so the two margins survive. This gives all nine four-faces per corner. Every same-bundle pair belongs to an endpoint path and extends to such a face.
+
+Thus a pair assigned to a corner meets \emph{every} member of the neighboring bundle there in a triple. With five labels in two bundles the bundle represented at least three times has a pair assigned to the other, since the complementary path is triangle-free. With three bundles represented, an endpoint of any repeated pair has its neighboring bundle present. Every pair of labels intersects. Three points suffice, for example
+\[
+     (-1989/2,2005/2),\qquad (-995,-992),\qquad (1999/2,11/2).
+\]
+Each facet has size four, so two points cannot suffice.
+
+Put the crossing at $(0,50)$ with axes horizontal and vertical. In cyclic order the full avoiding classes are $A\cup B,B,C,A$. Choose the four different hollow quartets
+\[
+ \{A_0,A_2,B_0,B_2\},\qquad B,\qquad C,\qquad A.
+\]
+The mixed quartet is hollow because neither of its two same-bundle pairs is assigned to $U$. This realizes the minimum twelve. To separate its repeated labels, duplicate any initial portion of $A_0,A_2,B_0,B_2$ for use in the first quartet. The resulting labeled family still has $(5,3)$. If two copies of one label occur in a five-set they meet any third label in a triple, by pairwise intersection. Thicken by a sufficiently small common amount and perturb the vertices independently. Required intersections then have interior margins. Every marked hollow triple and every marked closed-sector avoidance persists by compactness. One may thicken the trapezoids by slight homotheties about their interior points so they stay quadrilaterals. This gives distinct polygons in general position for all five union sizes. Their old three covering points persist if the perturbations are smaller than the thickening margins. Any two-point cover would leave all members of the quartet avoiding a sector containing the first point through the second, which is impossible.
+
+The integer example on sixteen distinct marked labels has 120 pairs and 220 good triples. It has no three collinear vertices, no two parallel edge lines and no three concurrent edge lines. Its 4,368 quintets all pass. For a different sixteen-member example, scale the original twelve trapezoids by 12 and add the hulls in the following four rows.
+\begin{center}\footnotesize
+\begin{tabular}{@{}llll@{}}
+$(-11934,12079)$ & $(6507,-2722)$ & $(12000,8)$ & $(-10816,11517)$\\
+$(-11992,-11930)$ & $(12000,66)$ & $(-11887,12010)$ &\\
+$(-11993,12062)$ & $(-11992,-11884)$ & $(-11888,-11878)$ & $(-10816,11517)$\\
+$(-11993,12109)$ & $(6507,-2722)$ & $(11954,89)$ &\\
+\end{tabular}
+\end{center}
+Use the scaled crossing $(0,600)$. The old four different marked quartets persist. There are 118 good pairs, 237 good triples and 32 maximal faces. All quintets pass, and the numbers of three- and four-facet covers are 0 and 289. Each avoiding class still costs exactly two. This completes Theorem~\ref{th:quartets}. The examples exclude the proposed quartet obstruction to 17. The stronger question about four avoiding classes of cost at least five is open.
+
+\section{Restrictions on a seven-point example}\label{sec:limits}
+
+\subsection{Sixteen labels}
+
+A planar convex nerve $K$ and every induced subcomplex have zero second homology over $\mathbb F_2$, by $2$-Lerayness of planar nerves \cite{Wegner,Tancer}. In dimension at most two this means precisely that the boundaries of the triangular faces are linearly independent. A tetrahedron will let us pierce four labels with one point. We first bound the cost of the twelve labels left over.
+
+On twelve labels, if there are no three pairwise disjoint members, remove a good triple three times, leaving three labels that cost at most two. Otherwise choose three pairwise disjoint anchors. Every outside pair meets in one of the anchors by $(5,3)$. Match disjoint outside pairs to distinct anchors at which they meet, until no pair can be added. Use one point for each anchor, choosing the matched pair's witness where applicable. If at least two anchors were unused, no pair of the remaining outside labels meets in either of these anchors. Adjoining them to any three remaining outside labels forces that triple to meet. Those outside labels are pairwise intersecting, so one more point suffices by Helly, also for the smaller nonempty cases. If two pairs were matched, at most five outsiders remain, all pairwise intersecting. Five contain a good triple and the remaining two meet. Four or fewer can simply be paired. If three pairs were matched, at most three pairwise-intersecting labels remain. In all cases $\tau\le5$.
+
+On sixteen labels with no four-fold intersection, the number of triangles is at most
+\[
+                 \dim Z_1(K_{16};\mathbb F_2)=\binom{16}{2}-16+1=105 ,
+\]
+where $K_{16}$ here denotes the complete graph. On the other hand every five labels must contain a triangle, requiring at least $T(16,5,3)=112$ triangles \cite[p.~2 of the preprint]{BHS}. Delete a four-face and apply the twelve-label bound. A family of size $5$ through $15$ can be padded by distinct enclosing disks. Any four original labels contain an intersecting pair, since extending four pairwise disjoint labels to five would contradict $(5,3)$. Thus a five-set containing just one disk has a good triple, and two or more disks cause no difficulty. Fewer than five sets cost at most four. This proves the first part of Theorem~\ref{th:barrier}.
+
+\subsection{A transversal fixed by seven ears}
+
+Let $v_0,\ldots,v_6$ be the cyclic vertices of a strictly convex heptagon. Write $F_i=\conv(v_i,v_{i+1},v_{i+2})$ and $P_i=F_i\cap F_{i+1}$, with indices modulo seven. We claim the five fixed points
+\begin{equation}\label{eq:ear}
+       v_0,\quad v_1,\quad v_3,\quad v_5,\quad
+       p=[v_0,v_4]\cap[v_2,v_6]
+\end{equation}
+pierce every extension satisfying $(5,3)$. The diagonal intersection in \eqref{eq:ear} is a single interior point by the cyclic order. The first four points meet every ear. Ears two steps apart meet only at their shared vertex and ears three steps apart are disjoint. Their vertex blocks are separated by a diagonal (or a line through gaps between the blocks). The good triples of ears are exactly the seven consecutive triples, as is also seen from these pair cells.
+
+Take any added $X$ missing the first four points. When $X$ is adjoined to a bad quartet of ears, it must meet a pair cell. The following rows list \emph{all} possibilities after singleton cells at the four fixed vertices are removed. In the last column a pair denotes the two rays from $p$ towards the indicated vertices.
+\begin{center}\small
+\begin{tabular}{ccc}
+\toprule
+Bad quartet of ears & Available cells & Closed sector containing them\\
+\midrule
+$0,1,3,5$& $P_0$ & $v_0,v_2$\\
+$0,2,3,5$& $\{v_2\},P_2$ & $v_2,v_4$\\
+$1,3,4,6$& $P_3,\{v_6\}$ & $v_4,v_6$\\
+$1,3,5,6$& $P_5$ & $v_6,v_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first three containments use $P_0\subset F_0$, $P_2\subset F_2$, and $P_3\subset F_4$, and the sides of each diagonal containing their vertices. For the last, $F_5$ lies on the $v_6$ side of $v_0v_4$, while $F_6$ lies on the $v_0$ side of $v_2v_6$. Thus $X$ meets all four closed sectors and contains $p$. Only one added label was used. The same points cover arbitrarily many of them, including an infinite family and nonclosed added sets.
+
+\subsection{Antipodal pairs}
+
+Translate the center to the origin. A convex set $A_i$ missing it is disjoint from $-A_i$, since a segment between antipodal points contains zero. For any three distinct pair indices using both signs of the first two and either sign of the third in $(5,3)$ gives a good signed triangle. The antipodal triangle is good as well. Thus three pairs can be pierced by one opposite pair of points.
+
+Among seven pairs, some four signed representatives have a common point. Suppose otherwise. Every triangle has three distinct indices and its boundary is independent of the other triangle boundaries. The signed pair graph lies in $K_{14}$ with a perfect matching removed, whose cycle dimension is $84-14+1=71$. There are at least $2\binom73=70$ triangles, in opposite pairs. An even total at most 71 forces exactly 70, one opposite pair for each triple of indices.
+
+Here is the remaining finite contradiction. Restrict to five indices. For each $i<j<k$ choose one of the four sign patterns $(0,b,c)$, together with its complement. Each of the 252 signed five-subsets must contain a chosen triangle. For each signed four-set on distinct indices at least one of its four triangles must be absent, by Helly and the assumption of no four-face. Switch signs of the reference representatives to give the first index triple pattern $000$. The following exhaustive recursion specifies the check independently of geometry. Order the ten index triples with the four on indices $0,1,2,3$ first, and lexicographically within each block. Assign the four patterns successively, with only $000$ allowed at the first step. Discard a prefix if a five-set has no triangle still possible or if the four triangles of a signed four-set are already chosen. There are eight surviving prefixes after the first four assignments and zero after ten. The recursion only rejects assignments violating a stated condition, proving the claim.
+
+Four pairs in a common signed face cost two antipodal points. Together with the remaining three pairs this gives four points for seven pairs. Six or fewer pairs can be grouped in triples with possibly one smaller group. A pair of indices extends to a triple when a third is available. With just one or two pairs four individual points suffice. For eight through eleven pairs first take a signed four-face among seven, then cover the remaining at most seven pairs by four points. This completes Theorem~\ref{th:barrier}.
+
+
+\section{Finite exclusions for seven points}\label{sec:finite}
+
+The following statements concern particular classes of families. A symmetry in the table is a symmetry of the labeled nerve. It need not be induced by Euclidean isometries of a given realization.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.60\linewidth}@{}}
+\toprule
+Class & Conclusion and certificate\\
+\midrule
+Seven point-pierced groups & Uniform triple rules force two whole groups through one point. One LRAT proof.\\[2pt]
+One to three new labels on either 23-member core & Piercing number stays six whenever $(5,3)$ holds. Two LRAT proofs for three additions.\\[2pt]
+Natural dihedral action on $\Z/n$ & At most six points for every $n\le30$, with arbitrary invariant disjointness graph. Fourteen LRAT proofs for $17\le n\le30$.\\[2pt]
+Finite tangent-orbit pools & No seven-point example in any of seven specified selections. Exact bad-quintet and point-cover certificates.\\[2pt]
+A prescribed 26-vertex complex & Its face-cover number is seven, but every $2$-collapsible completion on its vertex set has a six-face cover. Exact incidences and boundary ranks.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The first collapse meeting prescribed triangles}
+
+An elementary $2$-collapse deletes the interval of faces $[\sigma,M]$ when the nonempty face $\sigma$ has at most two vertices and $M$ is the unique maximal face containing it. Consider a nonempty collection $T$ of triangular faces in a $2$-collapsible complex $K$. Just before the first deletion touching $T$, all of $T$ is still present. Extend the free face within a deleted triangle to a pair $e$ if necessary. Every triangle of $T$ through $e$ then lies in one maximal face. Hence
+\begin{equation}\label{eq:star}
+                 S(e,T)=e\cup\{v:e\cup\{v\}\in T\}
+                 \quad\text{is a face of }K
+\end{equation}
+for at least one pair belonging to a triangle in $T$.
+
+\begin{proposition}\label{prop:groups}
+Suppose $\F$ is partitioned into seven groups, each of size at least two and each with a common point. A uniform rule $ijk$ means that every selection of three distinct labels of those group types intersects. Suppose every five-index multiset contains some uniform rule. Then the union of two groups has a common point, and $\tau\le6$. The bound is attained.
+\end{proposition}
+\begin{proof}
+Duplicate a member of any group of size two. For a triple consisting of two copies of the same label and an outsider, the witness for the original two members with that outsider preserves the rule. Pure triples have the group core. We may now realize every rule by distinct labels. Assume no two whole groups have a common point. For any nonempty subcollection of rules, use all their actual triangles as $T$ in \eqref{eq:star}. If the type of the chosen pair $e$ belonged to two selected rules, their third types would be different. Every member of both third groups is in $S(e,T)$, including an endpoint already in $e$ when its type repeats. This contradicts the assumption. Remove the rule using this unique pair type and repeat. Each true rule therefore has a distinct two-index representative, with $iii$ necessarily represented by $ii$.
+
+Give each of the 84 nondecreasing triples on seven types a variable, and introduce a variable for each possible choice of its representative. Every five-multiset has a positive rule clause, all pure rules hold, each true rule needs a representative, and two assignments to the same pair type are incompatible. An assignment implies its rule. Some triple with distinct types is true by considering five distinct types. Relabel it to $012$ with representative $01$. The resulting 280-variable, 1,331-clause system has a reverse-unit-propagation derivation of the empty clause in 11,121 additions. These clauses express necessary conditions just proved, giving the contradiction. The five other group cores and the joint point suffice. For sharpness, split one six-member group of the separated-scale example into two groups of three. Every five-multiset still contains a uniform rule by its projection to the old six types.
+\end{proof}
+
+\subsection{Three additions to a fixed polygon core}
+
+Use the pairwise or the $K_{4,3}$ core of Section~\ref{sec:examples}, and three new labels. Variables record each feasible pair and triple involving a new label, with old incidences fixed. Require a true triple in each five-set and require a true triple to have its pairs. A subfamily of size at least four is a face exactly when all its triples are faces. For the pairwise core also impose implications from actual containments of an old singleton or pair cell in other old polygons. Clipping checks these containments on every vertex of the cell. A new intersection in that cell also belongs to its containing polygons.
+
+Here is how a short list of old deficits certifies the cover clauses. For each partition of the three new labels into $r$ nonempty blocks, take a set $D$ of old labels such that the complement is covered by $6-r$ old facets. The data supply those facets. Distribute $D$ over the $r$ blocks, at most three old labels per block in this test. If every enlarged block is a face, its $r$ witnesses finish a six-cover. Under $\tau\ge7$ this conjunction must be false. It suffices to impose a subset of these necessary clauses. The two resulting formulas have respectively 901 variables and 69,981 clauses, and 865 variables and 87,924 clauses. Replaying 2,522 and 623 RUP additions, respectively, gives the empty clause. In the second case the old labeled nerve alone suffices. In the first, the certified containments use the specified coordinates.
+
+One or two additions can be padded to three with enclosing disks, as in Section~\ref{sec:limits}. For unbounded added sets first retain finite witnesses with the old core fixed. In either case the old core still requires six points. Thus the exact piercing number is six for all the stated extensions.
+
+\subsection{One dihedral orbit}\label{sub:dihedral}
+
+We give the equivariant form of \eqref{eq:star} used to check larger label sets. The group acts on the orbits of triangles and pairs in the argument, while the underlying elementary collapses may be chosen without symmetry.
+
+\begin{samepage}
+\begin{lemma}\label{lem:owner}
+Let a finite group act on a finite $2$-collapsible complex. There is an ordering of the pair orbits such that the following holds. Assign each triangular face to the earliest orbit of one of its three pairs. For each pair $e$, the union of $e$ and all third vertices of its triangles assigned to its orbit and containing $e$ is a face whenever this collection of triangles is nonempty.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Start with all triangular faces as $T$. Choose an active $e$ as in \eqref{eq:star} and place its orbit first. By invariance, the corresponding union is a face at every image of $e$. Remove from $T$ all triangles using this pair orbit. The remaining $T$ is again invariant and is still a collection of faces of the original complex. Repeat \eqref{eq:star} in that complex. The same orbit cannot be active twice. Append unused pair orbits in arbitrary order. This assigns whole orbits of triangles and proves the assertion.
+\end{proof}
+
+For the natural dihedral action $x\mapsto\pm x+b$ on $\Z/n$, the pair orbits are distances $d=1,\ldots,\lfloor n/2\rfloor$. Under the counterexample assumption $\tau\ge7$, we record the following finite necessary conditions. A Boolean $t$ denotes a triangle orbit. A variable $a_{t,d}$ denotes assignment to a distance of that triangle. A true $t$ must have an assignment and each quintet supplies a disjunction of its triangle orbits. Comparison variables are the strict order of Lemma~\ref{lem:owner}, with the transitivity clauses and the implications that an assigned distance precedes the others. The first active distance can be assumed to divide $n$. Indeed, multiplication by a unit of $\Z/n$ normalizes the dihedral action and takes any distance to its greatest common divisor with $n$ up to sign. This follows prime power by prime power and hence by the Chinese remainder theorem. One first-choice variable per divisor distance suffices, with every true triangle through that distance assigned to it if selected.
+
+For any proposed group of assignments at $e=\{0,d\}$, form the set $S$ of the two endpoints and all the relevant third vertices. If the assignments hold, every triple in $S$ must be true by Lemma~\ref{lem:owner}. Also every dihedral image of $S$ is a face. A list of $j\le6$ such images is impossible if its complement can always be covered by $6-j$ points. The same test applies to any list of singletons or blocks of size at least three whose triangles are all known to be true, by Helly.
+
+For clarity, the residual costs used in that last test are given here. A vertex-transitive $(5,3)$ family with $n>6$ has no disjoint triple. Such a triple would have to meet every disjointness edge, and a regular graph of positive degree $a$ has $na/2>3a$ edges. Thus three labels cost at most two. Four labels cost at most three, and a good triple can be removed whenever at least five remain. Together with Theorem~\ref{th:barrier} this gives, for residual sizes from 0 through 16 in order, the upper bounds
+\[
+          0,\ 1,\ 2,\ 2,\ 3,\ 3,\ 3,\ 4,\ 4,\ 4,\ 5,\ 5,\ 5,\ 6,\ 6,\ 6,\ 6 .
+\]
+These rules give contradictory clauses for each $17\le n\le30$. The certificate specifies the actual quintet, ordering comparison, forced triangle or list of covering faces for each retained premise. The checker reconstructs the clause and validates the covering arithmetic before proof replay. For example, at $n=29$ the proof uses 2,837 premises and 2,045 RUP additions. No restriction is placed on which pair orbits intersect. Together with the sixteen-label bound this proves the dihedral entry of the table.
+
+\subsection{Finite tangent pools and an obstructed abstract nerve}
+
+For the finite geometric tests, the base quadrilaterals use four sites of the form
+\[
+ (d_x+12(s+t),\,d_y+2st),\qquad -9\le s<t\le9,\quad
+ (d_x,d_y)\in\{(-25,0),(20,10),(5,-20)\}.
+\]
+Take the indicated full orbits of the specific polygons in the coordinate data. The actions are the quarter-turn $C_4$, the two coordinate reflections $V_4$, and the six-element group $D_3$ generated by $(x,y)\mapsto(-y,x-y)$ and $(x,y)\mapsto(y,x)$. The last action is affinely conjugate to equilateral symmetry. The fourth pool consists of independent quadrilaterals. The counts below refer to selections of whole orbits.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Action & Chosen / available & Labels & Bad-quintet cuts & Point-cover cuts\\
+\midrule
+$C_4$ & $4/10$ &16&24&1\\
+$C_4$ & $5/10$ &20&15&0\\
+$C_4$ & $6/10$ &24&10&0\\
+$C_4$ & $7/10$ &28&8&0\\
+$V_4$ & $6/10$ &24&12&0\\
+$D_3$ & $4/10$ &24&8&0\\
+Trivial & $24/28$ &24&70&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every selection contains a listed bad quintet or is covered by at most six listed rational points. Both properties are checked against the actual polygons. The conclusion concerns these pools only.
+
+Finally, on $\Z/26$ include every pair and all affine images $x\mapsto ux+b$, $u$ a unit, of the triples $012,013,024,028$. Include a larger face exactly when all its triples occur. There are 728 triangles. Each is the unique triangle in some quintet, and every quintet contains one. The maximal faces consist of 13 pairs, 156 triangles and 260 four-sets. Six facets cover at most 24 labels. The seven length-four cyclic runs starting at $0,4,\ldots,24$ give a cover. On $\{17,19,21,22,23,25\}$ the induced complex has ten triangles, no tetrahedron and triangle-boundary rank nine over $\mathbb F_2$. Its nonzero second homology rules out $2$-collapsibility.
+
+Even a $2$-collapsible completion preserving those 728 triangles costs at most six. Apply \eqref{eq:star} to them. Up to an affine change the active pair is $01$ or $02$. Difference 13 has empty link. The forced face and the following additional blocks cover all vertices:
+\begin{align*}
+01:\ &\{0,1,2,3,9,18,24,25\},\\[-2pt]
+ &\{13,19,21,22\},\ \{8,14,16,17\},\ \{4,6,12\},\ \{5,10,15,20\},\ \{7,11,23\};\\
+02:\ &\{0,1,2,3,4,8,14,20,24,25\},\\[-2pt]
+ &\{6,9,12,15\},\ \{13,16,19,22\},\ \{5,10,17,21\},\ \{7,11,18,23\}.
+\end{align*}
+All triangles in the additional blocks belong to the prescribed list. A four-block with its four triangles present must be a face in any $2$-Leray completion, since an unfilled tetrahedron has nonzero induced $H_2$. The argument permits asymmetric completions.
+
+\section*{Verification and open questions}
+
+The upper bound is analytic. The Python verifier checks its color cases, marginal count and point budget. It constructs the examples' labeled nerves by two exact methods, tests every quintet, and checks the integral and fractional certificates. It also enumerates the signed pairs and regenerates the premises of all 17 LRAT refutations. Integer unit propagation checks each derivation of the empty clause. Run \texttt{python3 verify/run\_all.py} from the repository root.
+
+Does any planar $(5,3)$ family require seven points? Even the fractional bound $\tau^*\le6$ is open. Proposition~\ref{prop:four} gives a common point for each matching on four tracks. Controlling the number of such points could improve the integral upper bound.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, SAT and exact arithmetic verification scripting, and manuscript drafting.
+
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{AK} N. Alon and D. J. Kleitman,
+\doi{10.1016/0001-8708(92)90052-M}{Piercing convex sets and the Hadwiger--Debrunner $(p,q)$-problem},
+\emph{Adv. Math.} \textbf{96} (1992), no.~1, 103--112.
+
+\bibitem{Barany} I. B\'ar\'any,
+\doi{10.1016/0012-365X(82)90115-7}{A generalization of Carath\'eodory's theorem},
+\emph{Discrete Math.} \textbf{40} (1982), nos.~2--3, 141--152.
+
+\bibitem{BHS} I. Bluskov, J. de Heer and A. Sidorenko,
+\doi{10.1002/jgt.23021}{Tur\'an numbers $T(n,5,3)$ and graphs without induced $5$-cycles},
+\emph{J. Graph Theory} \textbf{104} (2023), no.~3, 451--460.
+\href{https://arxiv.org/abs/2205.13905}{arXiv:2205.13905}.
+
+\bibitem{GR} C. Gomez-Navarro and E. Rold\'an-Pensado,
+\doi{10.1007/s00454-024-00669-3}{Transversals to colorful intersecting convex sets},
+\emph{Discrete Comput. Geom.} \textbf{73} (2025), no.~4, 1079--1096.
+
+\bibitem{HD} H. Hadwiger and H. Debrunner,
+\doi{10.1007/BF01898794}{\"Uber eine Variante zum Hellyschen Satz},
+\emph{Arch. Math.} \textbf{8} (1957), no.~4, 309--313.
+
+\bibitem{Holmsen} A. F. Holmsen,
+\doi{10.1007/s00493-019-4169-y}{Large cliques in hypergraphs with forbidden substructures},
+\emph{Combinatorica} \textbf{40} (2020), no.~4, 527--537.
+
+\bibitem{Kaiser} T. Kaiser,
+\doi{10.1007/PL00009315}{Transversals of $d$-intervals},
+\emph{Discrete Comput. Geom.} \textbf{18} (1997), no.~2, 195--203.
+
+\bibitem{Kalai} G. Kalai,
+\doi{10.1007/BF02761162}{Intersection patterns of convex sets},
+\emph{Israel J. Math.} \textbf{48} (1984), nos.~2--3, 161--174.
+
+\bibitem{KS} C. Keller and S. Smorodinsky,
+\doi{10.1007/s11856-021-2185-2}{A new lower bound on Hadwiger--Debrunner numbers in the plane},
+\emph{Israel J. Math.} \textbf{244} (2021), no.~2, 649--680.
+\href{https://arxiv.org/abs/1809.06451}{arXiv:1809.06451}.
+
+\bibitem{KST} C. Keller, S. Smorodinsky and G. Tardos,
+\doi{10.1007/s11856-018-1685-1}{Improved bounds on the Hadwiger--Debrunner numbers},
+\emph{Israel J. Math.} \textbf{225} (2018), no.~2, 925--945.
+\href{https://arxiv.org/abs/1512.04026}{arXiv:1512.04026}.
+
+\bibitem{KGT} D. J. Kleitman, A. Gy\'arf\'as and G. T\'oth,
+\doi{10.1007/s004930100020}{Convex sets in the plane with three of every four meeting},
+\emph{Combinatorica} \textbf{21} (2001), no.~2, 221--232.
+
+\bibitem{KKM} B. Knaster, C. Kuratowski and S. Mazurkiewicz,
+\doi{10.4064/fm-14-1-132-137}{Ein Beweis des Fixpunktsatzes f\"ur $n$-dimensionale Simplexe},
+\emph{Fund. Math.} \textbf{14} (1929), no.~1, 132--137.
+
+\bibitem{Lee} D. Lee, The planar Hadwiger--Debrunner $(4,3)$ number equals $4$,
+preprint, December 2026. \href{https://arxiv.org/abs/2612.11695v1}{arXiv:2612.11695v1}.
+
+\bibitem{McG} D. McGinnis,
+\doi{10.1007/s00454-022-00391-y}{A family of convex sets in the plane satisfying the $(4,3)$-property can be pierced by nine points},
+\emph{Discrete Comput. Geom.} \textbf{68} (2022), no.~3, 860--880.
+\href{https://arxiv.org/abs/2010.13195}{arXiv:2010.13195}.
+
+\bibitem{Tancer} M. Tancer,
+\doi{10.1007/978-1-4614-0110-0_28}{Intersection patterns of convex sets via simplicial complexes: a survey},
+in \emph{Thirty Essays on Geometric Graph Theory}, J. Pach (ed.), Springer, New York, 2013, 521--540.
+
+\bibitem{Tardos} G. Tardos,
+\doi{10.1007/BF01294464}{Transversals of 2-intervals, a topological approach},
+\emph{Combinatorica} \textbf{15} (1995), no.~1, 123--134.
+
+\bibitem{Wegner} G. Wegner,
+\doi{10.1007/BF01229745}{$d$-Collapsing and nerves of families of convex sets},
+\emph{Arch. Math.} \textbf{26} (1975), no.~1, 317--321.
+
+\bibitem{Zerbib} S. Zerbib,
+\doi{10.1016/j.disc.2023.113787}{Bounds on piercing and line-piercing numbers in families of convex sets in the plane},
+\emph{Discrete Math.} \textbf{347} (2024), no.~3, article 113787.
+\href{https://arxiv.org/abs/2303.16240}{arXiv:2303.16240}.
+\end{thebibliography}
+\end{document}
+

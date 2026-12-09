@@ -1,0 +1,77 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Piercing planar convex families with the (5,3) property",
+    "publication_date": "2026-12-09",
+    "version": "1.0.0",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "family_name": "Peng",
+          "given_name": "Qian",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0009-2486-2485"
+            }
+          ]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "family_name": "Wu",
+          "given_name": "Peiwei",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0008-3096-1669"
+            }
+          ]
+        },
+        "affiliations": []
+      }
+    ],
+    "description": "<p>Every finite planar convex family in which some three of every five labels have a common point can be pierced by 193 points. Explicit quadrilateral families require six points. The preprint gives exact fractional piercing numbers, crossing-quartet realizations and structural restrictions on seven-point examples. It is accompanied by integer coordinates, verification programs and finite proof certificates.</p><p>Corresponding author: Qian Peng (qianpeng@student.unimelb.edu.au). The manuscript, figures and data are distributed under CC BY 4.0, and the verification code under MIT.</p>",
+    "rights": [
+      {
+        "id": "cc-by-4.0"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "Hadwiger-Debrunner number"
+      },
+      {
+        "subject": "Planar convex sets"
+      },
+      {
+        "subject": "Piercing number"
+      },
+      {
+        "subject": "KKM theorem"
+      },
+      {
+        "subject": "Separated intervals"
+      },
+      {
+        "subject": "MSC 2020: 52A35"
+      },
+      {
+        "subject": "MSC 2020: 52C10"
+      },
+      {
+        "subject": "MSC 2020: 05D05"
+      }
+    ]
+  }
+}
